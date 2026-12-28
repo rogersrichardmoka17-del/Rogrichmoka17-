@@ -1,25 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
-<!DOCTYPE html>
-<html>
-<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rogrich17 Bot</title>
 </head>
 <body>
 <h2>🤖 Rogrich17 Bot</h2>
 <p>Hello! Welcome to Rogrich17.</p>
 
-<input id="msg" placeholder="Andika ujumbe">
-<button onclick="reply()">Send</button>
-
-<p id="answer"></p>title>Rogrich17 Bot</title>
-</head>
-<body>
-<h2>🤖 Rogrich17 Bot</h2>
-<p>Hello! Welcome to Rogrich17.</p>
-
-<input id="msg" placeholder="Andika ujumbe">
+<input id="msg" placeholder="Type message">
 <button onclick="reply()">Send</button>
 
 <p id="answer"></p>
@@ -27,49 +16,24 @@
 <script>
 function reply() {
   let msg = document.getElementById("msg").value.toLowerCase();
-  let answer = "Thank you <!DOCTYPE html>
-<html>
-<head>
-<title>Rogrich17 Bot</title>
-</head>
-<body>
-<h2>🤖 Rogrich17 Bot</h2>
-<p>Hello! Welcome to Rogrich17.</p>
+  let answer = "Thanks for your message!";
 
-<input id="msg" placeholder="Andika ujumbe">
-<button onclick="reply()">Send</button>
-
-<p id="answer"></p>
-
-<script>
-function reply() {
-  let msg = document.getElementById("msg").value.toLowerCase();
-  let answer = "Thank you for your message!";if (msg.includes("what can you do")) {
-  answer = "I can greet you and answer simple questions.";
-  }
-
-  if (msg.includes("hello") || msg.includes("habari")) {
+  if (msg.includes("habari") || msg.includes("mambo")) {
+    answer = "Nzuri! Nikusaidie nini?";
+  } else if (msg.includes("jina")) {
+    answer = "Naitwa Rogrich17 Bot.";
+  } else if (msg.includes("hello") || msg === "hi") {
     answer = "Hello! How can I help you?";
   } else if (msg.includes("name")) {
     answer = "My name is Rogrich17 Bot.";
   } else if (msg.includes("how are you")) {
     answer = "I am fine, thank you!";
-  }
-
-  document.getElementById("answer").innerText = answer;
-}
-</script>
-</body>
-</html> your message!";if (msg.includes("what can you do")) {
-  answer = "I can greet you and answer simple questions.";
-  }
-
-  if (msg.includes("hello") || msg.includes("habari")) {
-    answer = "Hello! How can I help you?";
-  } else if (msg.includes("name")) {
-    answer = "My name is Rogrich17 Bot.";
-  } else if (msg.includes("how are you")) {
-    answer = "I am fine, thank you!";
+  } else if (msg.includes("asante")) {
+    answer = "Karibu sana!";
+  } else if (msg.includes("thank")) {
+    answer = "You're welcome!";
+  } else if (msg.includes("what can you do")) {
+    answer = "I can greet you and answer simple questions.";
   }
 
   document.getElementById("answer").innerText = answer;
