@@ -1,43 +1,31 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rogrich17 Bot</title>
-<style>
-body{background:#000;color:gold;font-family:Arial;padding:20px}
-h1{text-align:center}
-input,button{width:100%;padding:14px;margin:6px 0;border-radius:10px;box-sizing:border-box}
-button{background:gold;color:black;border:0;font-weight:bold}
-#chat{background:#222;padding:15px;border-radius:10px;min-height:180px}
-</style>
 </head>
 <body>
-<h1>🤖 Rogrich17 Bot</h1>
-<p>Welcome to Rogrich17</p>
-<div id="chat">Bot: Hello! How can I help you?</div>
-<input id="msg" placeholder="Write your message">
-<button onclick="send()">Send Message</button>
+<h2>🤖 Rogrich17 Bot</h2>
+<p>Hello! Welcome to Rogrich17.</p>
+
+<input id="msg" placeholder="Andika ujumbe">
+<button onclick="reply()">Send</button>
+
+<p id="answer"></p>
+
 <script>
-function send(){
-let input=document.getElementById("msg");
-let m=input.value.trim();
-if(!m)return;
-let chat=document.getElementById("chat");
-let p=document.createElement("p");
-p.textContent="You: "+m;
-chat.appendChild(p);
-let r=document.createElement("p");
-let t=m.toLowerCase();
-r.textContent="Bot: "+(
-t.includes("hello")||t.includes("habari")
-? "Hello! Welcome to Rogrich17."
-: t.includes("bei")||t.includes("price")
-? "Plans: 1, 3, 6, 9 and 12 months."
-: "Thank you for your message!"
-);
-chat.appendChild(r);
-input.value="";
+function reply() {
+  let msg = document.getElementById("msg").value.toLowerCase();
+  let answer = "Thank you for your message!";
+
+  if (msg.includes("hello") || msg.includes("habari")) {
+    answer = "Hello! How can I help you?";
+  } else if (msg.includes("name")) {
+    answer = "My name is Rogrich17 Bot.";
+  } else if (msg.includes("how are you")) {
+    answer = "I am fine, thank you!";
+  }
+
+  document.getElementById("answer").innerText = answer;
 }
 </script>
 </body>
