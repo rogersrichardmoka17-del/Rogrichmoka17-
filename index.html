@@ -15,7 +15,9 @@
 <script>
 function reply() {
   let msg = document.getElementById("msg").value.toLowerCase();
-  let answer = "Thank you for your message!";
+  let answer = "Thank you for your message!";if (msg.includes("what can you do")) {
+  answer = "I can greet you and answer simple questions.";
+  }
 
   if (msg.includes("hello") || msg.includes("habari")) {
     answer = "Hello! How can I help you?";
