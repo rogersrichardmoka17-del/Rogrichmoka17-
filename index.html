@@ -1,42 +1,81 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rogrich17 Bot</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: gold; }
+#chat {
+  background: #222;
+  padding: 15px;
+  min-height: 200px;
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 15px;
+}
+input {
+  width: 65%;
+  padding: 12px;
+  border-radius: 8px;
+}
+button {
+  background: gold;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+}
+</style>
 </head>
 <body>
-<h2>🤖 Rogrich17 Bot</h2>
-<p>Hello! Welcome to Rogrich17.</p>
-
-<input id="msg" placeholder="Type message">
-<button onclick="reply()">Send</button>
-
-<p id="answer"></p>
+<h1>🤖 Rogrich17 Bot</h1>
+<div id="chat">Hello! Welcome to Rogrich17.</div>
+<input id="msg" placeholder="Type a message">
+<button onclick="send()">Send</button>
 
 <script>
-function reply() {
-  let msg = document.getElementById("msg").value.toLowerCase();
-  let answer = "Thanks for your message!";
+function send() {
+  let input = document.getElementById("msg");
+  let msg = input.value.trim().toLowerCase();
+  if (!msg) return;
 
-  if (msg.includes("habari") || msg.includes("mambo")) {
-    answer = "Nzuri! Nikusaidie nini?";
-  } else if (msg.includes("jina")) {
-    answer = "Naitwa Rogrich17 Bot.";
-  } else if (msg.includes("hello") || msg === "hi") {
-    answer = "Hello! How can I help you?";
-  } else if (msg.includes("name")) {
+  let answer = "Sorry, I don't understand yet.";
+
+  if (msg.includes("name") || msg.includes("jina")) {
     answer = "My name is Rogrich17 Bot.";
+  } else if (msg.includes("hello") ||
+             msg.includes("habari") ||
+             msg === "hi" || msg === "mambo") {
+    answer = "Hello! Habari yako? How can I help?";
   } else if (msg.includes("how are you")) {
     answer = "I am fine, thank you!";
-  } else if (msg.includes("asante")) {
-    answer = "Karibu sana!";
-  } else if (msg.includes("thank")) {
-    answer = "You're welcome!";
   } else if (msg.includes("what can you do")) {
     answer = "I can greet you and answer simple questions.";
+  } else if (msg.includes("asante") ||
+             msg.includes("thank")) {
+    answer = "Karibu! You are welcome.";
+  } else if (msg.includes("creator") ||
+             msg.includes("nani kakutengeneza")) {
+    answer = "I was created by Rogrich17.";
   }
 
-  document.getElementById("answer").innerText = answer;
+  let chat = document.getElementById("chat");
+  let p = document.createElement("p");
+  p.textContent = "You: " + input.value;
+  chat.appendChild(p);
+
+  let b = document.createElement("p");
+  b.textContent = "Bot: " + answer;
+  chat.appendChild(b);
+
+  input.value = "";
 }
 </script>
 </body>
